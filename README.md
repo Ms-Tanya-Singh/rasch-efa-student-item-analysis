@@ -1,6 +1,6 @@
 # Rasch–EFA student-item analysis
 
-> **DEMONSTRATION / SYNTHETIC ONLY.** All committed data, figures, tables, clusters, loadings, fit statistics, and numerical results are generated from artificial responses. They are not findings about real students or an actual assessment.
+* All committed data, figures, tables, clusters, loadings, fit statistics, and numerical results are generated from artificial responses. They are not findings about real students or an actual assessment.
 
 ## Motivation
 
