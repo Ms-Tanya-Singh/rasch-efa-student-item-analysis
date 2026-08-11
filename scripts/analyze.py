@@ -13,6 +13,28 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from scripts.config import DATA, FIGURES, LABEL, OUTPUTS, SEED, ensure_directories
 
+plt.rcParams.update({
+    "font.family": "DejaVu Sans",
+    "font.size": 13,
+    "axes.titlesize": 18,
+    "axes.labelsize": 14,
+    "xtick.labelsize": 12,
+    "ytick.labelsize": 12,
+    "legend.fontsize": 12,
+    "svg.fonttype": "none",
+})
+
+DISCLOSURE = "Artificial responses, not real student findings"
+
+def add_figure_heading(fig: plt.Figure, title: str) -> None:
+    """Add a consistent, generously spaced publication heading."""
+    fig.text(.5, .975, LABEL, ha="center", va="top", fontsize=18,
+             fontweight="bold", color="#9b1c31")
+    fig.text(.5, .935, title, ha="center", va="top", fontsize=20,
+             fontweight="bold", color="#172033")
+    fig.text(.5, .895, DISCLOSURE, ha="center", va="top", fontsize=13,
+             color="#4b5563")
+
 def load_data() -> pd.DataFrame:
     path = DATA / "synthetic_responses.csv"
     if not path.exists():
@@ -77,10 +99,26 @@ def save_loadings(loadings: pd.DataFrame, stem: str) -> None:
     out = loadings.reset_index(names="item")
     out.insert(0, "label", LABEL)
     out.to_csv(OUTPUTS / f"{stem}_loadings.csv", index=False)
-    plt.figure(figsize=(max(6, loadings.shape[1]*1.2), max(5, loadings.shape[0]*.3)))
-    sns.heatmap(loadings, cmap="vlag", center=0, vmin=-1, vmax=1, annot=False)
-    plt.title(f"{LABEL}\n{stem.replace('_', ' ').title()}")
-    plt.tight_layout(); plt.savefig(FIGURES / f"{stem}_heatmap.png", dpi=180); plt.close()
+    rows, columns = loadings.shape
+    fig_height = max(8, 4.1 + rows * .48)
+    fig_width = max(10, 5.5 + columns * 1.3)
+    fig, ax = plt.subplots(figsize=(fig_width, fig_height), facecolor="white")
+    display_loadings = loadings.copy()
+    display_loadings.columns = [name.replace("_", " ") for name in loadings.columns]
+    sns.heatmap(display_loadings, ax=ax, cmap="vlag", center=0, vmin=-1, vmax=1,
+                annot=True, fmt=".2f", annot_kws={"fontsize": 11},
+                linewidths=1, linecolor="white",
+                cbar_kws={"label": "Factor loading", "shrink": .82, "pad": .04})
+    ax.set_xlabel("Retained factor", labelpad=14, fontweight="semibold")
+    ax.set_ylabel("Synthetic item", labelpad=14, fontweight="semibold")
+    ax.tick_params(axis="x", rotation=0, pad=8)
+    ax.tick_params(axis="y", rotation=0, pad=8)
+    title = "Full synthetic EFA loading heatmap" if stem == "full_efa" else (
+        f"Residual cluster {stem.split('_')[1]} EFA loading heatmap")
+    add_figure_heading(fig, title)
+    fig.subplots_adjust(left=.18, right=.88, bottom=.10, top=.84)
+    fig.savefig(FIGURES / f"{stem}_heatmap.svg", format="svg", facecolor="white")
+    plt.close(fig)
 
 def strongest(loadings: pd.DataFrame, scope: str) -> pd.DataFrame:
     rows = []
@@ -97,11 +135,23 @@ def main() -> None:
     fit, residual = rasch_fit(x); clusters = cluster_residuals(residual, list(x.columns))
     fit = fit.merge(clusters, on="item"); fit.insert(0, "label", LABEL); fit.to_csv(OUTPUTS / "rasch_item_fit.csv", index=False)
     pa, nfactors = parallel_analysis(x); pa.insert(0, "label", LABEL); pa.to_csv(OUTPUTS / "parallel_analysis.csv", index=False)
-    plt.figure(figsize=(8, 5)); plt.plot(pa.component, pa.observed_eigenvalue, "o-", label="Observed")
-    plt.plot(pa.component, pa.random_95th_percentile, "o--", label="Random 95th percentile")
-    plt.axhline(1, color="grey", lw=.7); plt.legend(); plt.xlabel("Component"); plt.ylabel("Eigenvalue")
-    plt.title(f"{LABEL}\nParallel analysis (phi correlations)"); plt.tight_layout()
-    plt.savefig(FIGURES / "parallel_analysis.png", dpi=180); plt.close()
+    fig, ax = plt.subplots(figsize=(12, 8), facecolor="white")
+    ax.plot(pa.component, pa.observed_eigenvalue, marker="o", lw=2.5,
+            color="#2463a8", label="Observed eigenvalues")
+    ax.plot(pa.component, pa.random_95th_percentile, marker="o", lw=2.5,
+            linestyle=":", color="#d06b28", label="Random 95th percentile")
+    ax.axhline(1, color="#6b7280", lw=1.2, label="Eigenvalue of one")
+    ax.set_xticks(pa.component)
+    ax.set_xlim(.5, len(pa) + .5)
+    ax.set_xlabel("Component", labelpad=12, fontweight="semibold")
+    ax.set_ylabel("Eigenvalue", labelpad=12, fontweight="semibold")
+    ax.grid(axis="y", color="#d1d5db", linewidth=.8, alpha=.7)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#d1d5db")
+    add_figure_heading(fig, "Parallel analysis using phi correlations")
+    fig.subplots_adjust(left=.11, right=.96, bottom=.13, top=.84)
+    fig.savefig(FIGURES / "parallel_analysis.svg", format="svg", facecolor="white")
+    plt.close(fig)
     full = efa(x, nfactors); save_loadings(full, "full_efa")
     strongest_frames = [strongest(full, "full_dataset")]
     for cluster, group in clusters.groupby("residual_cluster"):
@@ -126,4 +176,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

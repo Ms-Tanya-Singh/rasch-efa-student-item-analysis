@@ -1,1 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="310" height="320" viewBox="0 0 310 320"><rect width="100%" height="100%" fill="white"/><style>text{font-family:Arial,sans-serif;fill:#222} .demo{font-weight:bold;fill:#a00000}</style><text class="demo" x="155.0" y="28" font-size="20" text-anchor="middle">DEMONSTRATION / SYNTHETIC ONLY</text><text x="155.0" y="55" font-size="18" text-anchor="middle">Synthetic item cluster 1 loading heatmap</text><text x="155.0" y="77" font-size="12" text-anchor="middle">Artificial responses — not real student findings</text><text x="175.0" y="98" font-size="12" text-anchor="middle">Factor 1</text><text x="122" y="122" font-size="11" text-anchor="end">ITEM_01</text><rect x="130" y="105" width="90" height="25" fill="rgb(255,119,119)" stroke="white"/><text x="175.0" y="122" font-size="10" text-anchor="middle">0.53</text><text x="122" y="147" font-size="11" text-anchor="end">ITEM_02</text><rect x="130" y="130" width="90" height="25" fill="rgb(255,99,99)" stroke="white"/><text x="175.0" y="147" font-size="10" text-anchor="middle">0.61</text><text x="122" y="172" font-size="11" text-anchor="end">ITEM_03</text><rect x="130" y="155" width="90" height="25" fill="rgb(255,114,114)" stroke="white"/><text x="175.0" y="172" font-size="10" text-anchor="middle">0.55</text><text x="122" y="197" font-size="11" text-anchor="end">ITEM_04</text><rect x="130" y="180" width="90" height="25" fill="rgb(255,115,115)" stroke="white"/><text x="175.0" y="197" font-size="10" text-anchor="middle">0.55</text><text x="122" y="222" font-size="11" text-anchor="end">ITEM_05</text><rect x="130" y="205" width="90" height="25" fill="rgb(255,111,111)" stroke="white"/><text x="175.0" y="222" font-size="10" text-anchor="middle">0.56</text><text x="122" y="247" font-size="11" text-anchor="end">ITEM_06</text><rect x="130" y="230" width="90" height="25" fill="rgb(255,101,101)" stroke="white"/><text x="175.0" y="247" font-size="10" text-anchor="middle">0.60</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="731" viewBox="0 0 900 731" role="img" aria-label="Synthetic demonstration analysis figure">
+  <rect width="100%" height="100%" fill="white" />
+  <style>text{font-family:Arial,sans-serif;fill:#222} .demo{font-weight:bold;fill:#a00000}</style>
+  <g transform="translate(194.25 40) scale(1.65)">
+    <text class="demo" x="155.0" y="28" font-size="20" text-anchor="middle">DEMONSTRATION / SYNTHETIC ONLY</text>
+    <text x="155.0" y="55" font-size="18" text-anchor="middle">Residual cluster 1 EFA loading heatmap</text>
+    <text x="155.0" y="77" font-size="12" text-anchor="middle">Artificial responses, not real student findings</text>
+  </g>
+  <g transform="translate(194.25 98.00) scale(1.65)">
+    <text x="175.0" y="98" font-size="12" text-anchor="middle">Factor 1</text>
+    <text x="122" y="122" font-size="11" text-anchor="end">ITEM_01</text>
+    <rect x="130" y="105" width="90" height="25" fill="rgb(255,119,119)" stroke="white" />
+    <text x="175.0" y="122" font-size="10" text-anchor="middle">0.53</text>
+    <text x="122" y="147" font-size="11" text-anchor="end">ITEM_02</text>
+    <rect x="130" y="130" width="90" height="25" fill="rgb(255,99,99)" stroke="white" />
+    <text x="175.0" y="147" font-size="10" text-anchor="middle">0.61</text>
+    <text x="122" y="172" font-size="11" text-anchor="end">ITEM_03</text>
+    <rect x="130" y="155" width="90" height="25" fill="rgb(255,114,114)" stroke="white" />
+    <text x="175.0" y="172" font-size="10" text-anchor="middle">0.55</text>
+    <text x="122" y="197" font-size="11" text-anchor="end">ITEM_04</text>
+    <rect x="130" y="180" width="90" height="25" fill="rgb(255,115,115)" stroke="white" />
+    <text x="175.0" y="197" font-size="10" text-anchor="middle">0.55</text>
+    <text x="122" y="222" font-size="11" text-anchor="end">ITEM_05</text>
+    <rect x="130" y="205" width="90" height="25" fill="rgb(255,111,111)" stroke="white" />
+    <text x="175.0" y="222" font-size="10" text-anchor="middle">0.56</text>
+    <text x="122" y="247" font-size="11" text-anchor="end">ITEM_06</text>
+    <rect x="130" y="230" width="90" height="25" fill="rgb(255,101,101)" stroke="white" />
+    <text x="175.0" y="247" font-size="10" text-anchor="middle">0.60</text>
+  </g>
+</svg>
